@@ -1,6 +1,6 @@
 ---
 name: setup
-description: Install everything in docs/installs.md, then walk the user through logins in docs/logins.md one at a time.
+description: Install everything in docs/install.md, then walk the user through logins in docs/logins.md one at a time.
 disable-model-invocation: true
 ---
 
