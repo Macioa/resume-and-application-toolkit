@@ -5,6 +5,14 @@ A collection of markdown runbooks, scripts, and other tools integrated with Supa
 - [Install](docs/install.md)
 - [Guidance](docs/guidance.md)
 
+## Install
+
+Clone the repo, then paste this into Claude Code, Cursor, or another coding agent:
+
+```
+Follow docs/install.md in this repo step by step and report what still needs me.
+```
+
 ## Internal Resume Tools
 
 Resume information is written by hand and stored in Supabase: work experience, education, strengths, and pitches.
