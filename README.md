@@ -12,6 +12,7 @@ Resume information is written by hand and stored in Supabase: work experience, e
 - **Data fill** by ingesting an existing resume
 - **Custom resume** generated for a company and job description
 - **Generic resume** generated without a job description
+- **ATS review** runbook (`tasks/resume/ats-review.md`) scores a generated resume on four free online ATS scanners and lists the highest-impact fixes
 - **Custom Cover letter** generated for a company and job description
 - **STAR review** checks pitches, employment, growth, and hardships for STAR adherence and suggests fixes
 - **Fuzzy skill search** finds explicit, tangential, and related skills, and presents the best information relevant to the job post, with skill years grouped (e.g. "AWS (2) + Other cloud services (4)")
