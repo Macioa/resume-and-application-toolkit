@@ -16,6 +16,7 @@ PW, PH = LETTER
 M, FRAME = 54, 22
 st = {
     "name": ParagraphStyle("name", fontName="Times-Bold", fontSize=22, leading=26),
+    "headline": ParagraphStyle("headline", fontName="Times-Italic", fontSize=11, leading=14),
     "contact": ParagraphStyle("contact", fontName="Times-Roman", fontSize=9.5, leading=12, alignment=TA_RIGHT),
     "sec": ParagraphStyle("sec", fontName="Times-Roman", fontSize=12.5, leading=15),
     "date": ParagraphStyle("date", fontName="Times-Italic", fontSize=10.5, leading=13, alignment=TA_RIGHT),
@@ -77,8 +78,8 @@ def main():
     W = PW - 2 * M
     pad = [("LEFTPADDING", (0, 0), (-1, -1), 0), ("RIGHTPADDING", (0, 0), (-1, -1), 0),
            ("TOPPADDING", (0, 0), (-1, -1), 0), ("BOTTOMPADDING", (0, 0), (-1, -1), 0), ("VALIGN", (0, 0), (-1, -1), "BOTTOM")]
-    head = Table([[Paragraph(inline(L["name"], LINK), st["name"]),
-                   Paragraph("<br/>".join(inline(l, LINK) for l in L["contact"]), st["contact"])]], colWidths=[W * 0.4, W * 0.6])
+    head = Table([[[Paragraph(inline(L["name"], LINK), st["name"])] + ([Paragraph(inline(L["title"], LINK), st["headline"])] if L["title"] else []),
+                   Paragraph("<br/>".join(inline(l, LINK) for l in L["contact"]), st["contact"])]], colWidths=[W * 0.5, W * 0.5])
     head.setStyle(TableStyle(pad))
     to = Table([[Paragraph("<br/>".join(f"<b>{inline(l, LINK)}</b>" if i == 0 else inline(l, LINK) for i, l in enumerate(L["to"])), st["to"]),
                  Paragraph(inline(L["date"], LINK), st["date"])]], colWidths=[W * 0.65, W * 0.35])

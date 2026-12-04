@@ -16,6 +16,7 @@ PW, PH = A4
 M, GAP = 40, 22
 st = {
     "name": ParagraphStyle("name", fontName="Times-Bold", fontSize=28, leading=32, textColor=DARK),
+    "headline": ParagraphStyle("headline", fontName="Helvetica-Bold", fontSize=11, leading=15, textColor=RED),
     "contact": ParagraphStyle("contact", fontName="Helvetica", fontSize=8, leading=11, textColor=GRAY),
     "sec": ParagraphStyle("sec", fontName="Times-Bold", fontSize=15, leading=18, textColor=DARK, spaceBefore=4),
     "body": ParagraphStyle("body", fontName="Helvetica", fontSize=9.4, leading=13.4, textColor=GRAY, spaceAfter=8),
@@ -78,7 +79,7 @@ def main():
     W = PW - 2 * M
     LW = W * 0.68 - GAP / 2
     RW = W - LW - GAP
-    header = [Paragraph(inline(L["name"].upper(), RED), st["name"])] + [Paragraph(inline(l, RED), st["contact"]) for l in L["contact"]]
+    header = [Paragraph(inline(L["name"].upper(), RED), st["name"])] + ([Paragraph(inline(L["title"], RED), st["headline"])] if L["title"] else []) + [Paragraph(inline(l, RED), st["contact"]) for l in L["contact"]]
     HH = sum(p.wrap(W * 0.7, PH)[1] for p in header) + 22
 
     body = [Paragraph("COVER LETTER", st["sec"]), rule(), Spacer(1, 4), Paragraph(inline(L["salutation"], RED), st["hello"])]

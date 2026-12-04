@@ -21,6 +21,9 @@ After each step completes, prepend its token usage (from the Agent result's usag
 **Group 3**
 - (opus, low effort) `tasks/jd-aliases.md` → `aliases.md`
 
+**Group 3b**
+- (direct) `python <repo path>/scripts/resume_select/normalize_aliases.py --temp-abs-path <repo path>/temp/applications/[company-role]/temp` → renames in `aliases.md`, `jd_requirements.md` (Skill/Aliases exact match to `skills.name`)
+
 **Group 4**
 - (direct) `tasks/jd-skill-search.md` → `skill_search_output.md`
 
@@ -38,7 +41,7 @@ Run each with `--runner gemini`. If one exits non-zero, rerun only that script w
 - (direct) `python <repo path>/scripts/resume_select/select_pitches.py --company-role [company-role] --runner gemini` → `selected_pitches.md`
 
 **Group 7**
-- `tasks/jd-summary.md` → `resume_summary.md`
+- (direct) `python <repo path>/scripts/resume_select/select_summary.py --company-role [company-role] --runner gemini` → `resume_summary.md`, `resume_title.md`. On non-zero exit rerun with `--runner claude`; HALT if Claude also fails.
 
 **Group 8**
 - (direct) `tasks/jd-final.md` → `final.md`

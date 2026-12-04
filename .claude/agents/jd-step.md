@@ -1,7 +1,7 @@
 ---
 name: jd-step
 description: Runs one step runbook of the resume-for-JD master. Lean tools only.
-tools: Read, Write, Bash, WebSearch
+tools: Read, Write, Bash, WebSearch, mcp__testonly-donotuse-supabase-resume__query
 model: haiku
 effort: low
 ---

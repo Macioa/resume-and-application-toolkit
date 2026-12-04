@@ -19,7 +19,7 @@ M, BUS_W = 40, 22
 BUS_X = M + 7
 CHIP_W, CHIP_H, CHIP_Y, PINS = 96, 30, 34, 6
 st = {
-    "name": az.st["name"], "contact": az.st["contact"],
+    "name": az.st["name"], "headline": az.st["headline"], "contact": az.st["contact"],
     "sec": ParagraphStyle("sec", parent=az.st["sec"], fontSize=15, leading=18, spaceBefore=0, spaceAfter=0),
     "date": ParagraphStyle("date", fontName="Helvetica", fontSize=9, leading=12, textColor=GRAY),
     "to": ParagraphStyle("to", fontName="Helvetica", fontSize=9, leading=12, textColor=DARK, alignment=TA_RIGHT),
@@ -150,14 +150,15 @@ def main():
 
     story += source_note(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), os.path.basename(__file__)), TEAL)
     name = Paragraph(inline(L["name"], TEAL), st["name"])
-    contact = Paragraph("&nbsp;&nbsp;&nbsp;".join(inline(l, TEAL).replace(" - ", "&nbsp;&nbsp;&nbsp;") for l in L["contact"]), st["contact"])
+    title = [Paragraph(inline(L["title"], TEAL), st["headline"])] if L["title"] else []
+    contact = Paragraph("<br/>".join(inline(l, TEAL).replace(" - ", "&nbsp;&nbsp;&nbsp;") for l in L["contact"]), st["contact"])
 
     def page(c, d):
         draw_vias(c, M - 14, PH - 22, 9, 1); draw_vias(c, PW - M - 50, M - 20, 9, 3)
         y = PH - 112 if image else PH - M
         if image:
             az.draw_circuit(c, PH); az.draw_photo(c, image, L["photo"]["link"], PH)
-        for p in (name, contact):
+        for p in [name, *title, contact]:
             h = p.wrap(W, PH)[1]; p.drawOn(c, M, y - h); y -= h + 1
         draw_chip(c, f"{initials} · {L['date'][-4:]}")
 

@@ -1,7 +1,7 @@
 ---
 name: generic
-description: Create a resume (generic) from tasks/resume/create/generic.md.
+description: Create a resume for a career path or generic position from tasks/resume/create/generic/generic-master.md.
 disable-model-invocation: true
 ---
 
-Read `tasks/resume/create/generic.md` at the repo root and follow it exactly. It is the source of truth; do not paraphrase or skip steps.
+Run `tasks/resume/create/generic/generic-master.md` at the repo root as a `jd-master` agent, passing the role text from the user. It is the source of truth; do not paraphrase or skip steps.

@@ -26,6 +26,11 @@ def tel_link(raw):
         sys.exit(f"Unsupported phone number: {raw}")
     return f"[+1 ({d[:3]}) {d[3:6]}-{d[6:]}](tel:+1{d})"
 
+def fmt_dates(s):
+    """One date format: MM/YYYY, and Present."""
+    s = re.sub(r"\b(\d{1,2})/(\d{4})\b", lambda m: f"{int(m[1]):02d}/{m[2]}", s or "")
+    return re.sub(r"\bpresent\b", "Present", s, flags=re.I)
+
 def load(p):
     return json.loads(body(p))
 
@@ -35,12 +40,16 @@ def main():
     d = Path(ap.parse_args().output_abs_path)
     intro = load(d / "resume-view-intro.md")[0]
     out = [f"# {intro['name']}", ""]
+    title_file = d / "resume_title.md"
+    title = body(title_file) if title_file.exists() else (intro.get("title") or [""])[0]
+    if title:
+        out += [f"*{title}*", ""]
     photo_file = d / "resume-view-profile_photo.md"
     photos = load(photo_file) if photo_file.exists() else []
     if photos:
         image = f"![Profile photo]({photos[0]['photo_url']})"
         out += [f"[{image}]({photos[0]['desc_url']})" if photos[0].get("desc_url") else image, ""]
-    emails = [f"[Email](mailto:{e})" for e in intro.get("email", [])]
+    emails = [f"[{e}](mailto:{e})" for e in intro.get("email", [])]
     phones = [tel_link(p) for p in intro.get("phone", [])]
     out.append(" - ".join(intro.get("location", []) + phones + emails))
     out += [""]
@@ -56,8 +65,12 @@ def main():
     for e in load(d / "selected_employment.md"):
         loc = e.get("location", "")
         where = (f"{loc} (remote)" if loc else "Remote") if e.get("remote") else loc
-        emp = link(e["name"], e.get("website"))
-        out += ["", f"### {e['last_title']}, {emp}", f"{e['dates']} | {where}"]
+        # Templates split headings on the last ", "; keep commas inside a field from splitting.
+        keep = lambda s: s.replace(", ", ", ")
+        title = keep(e["last_title"])
+        # Growth rows named after their own title print the title alone.
+        head = title if e["name"].startswith(e["last_title"]) else f"{title}, {link(keep(e['name']), e.get('website'))}"
+        out += ["", f"### {head}", f"{fmt_dates(e['dates'])} | {where}"]
         if e.get("resume_desc"):
             out += ["", e["resume_desc"]]
         if e.get("bullets"):
@@ -69,7 +82,7 @@ def main():
     if projects:
         out += ["", "## Projects"]
         for p in projects:
-            dates = f" ({p['dates']})" if p.get("dates") else ""
+            dates = f" ({fmt_dates(p['dates'])})" if p.get("dates") else ""
             out += ["", f"{link(p['name'], p.get('homepage_url'))}{dates} - {p['desc']}"]
             if p.get("tools_used"):
                 out += ["", ", ".join(p["tools_used"])]
@@ -78,7 +91,7 @@ def main():
         rows = [r for k in keys for r in ed.get(k, [])]
         if rows:
             out += ["", f"## {title}", ""]
-            out += [f"- **{r['name']}**, {r['dates']}" + (" (expired)" if keys is CERT and "expired" in (r.get("desc_short") or "").lower() else "") + (f", {r['desc_short']}" if area and r.get("desc_short") else "") for r in rows]
+            out += [f"- **{r['name']}**, {fmt_dates(r['dates'])}" + (" (expired)" if keys is CERT and "expired" in (r.get("desc_short") or "").lower() else "") + (f", {r['desc_short']}" if area and r.get("desc_short") else "") for r in rows]
     out += ["", "---", "", DISCLAIMER, ""]
     (d / "final.md").write_text("\n".join(out), encoding="utf-8")
 
