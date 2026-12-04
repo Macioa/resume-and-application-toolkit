@@ -27,14 +27,12 @@ LLM instructions. Run from the repo root. For each step: check if already instal
    - `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`: project API settings
    - `RESUME_READER_KEY`, `LLM_JWT_SECRET`, `JWT_PROXY_SECRET`: get-jwt
    - `ALLOWED_ORIGINS`: CORS allowlist
-   - Optional telemetry: `SENTRY_DSN`, `OTEL_EXPORTER_OTLP_ENDPOINT`, `OTEL_EXPORTER_OTLP_HEADERS`, `TELEMETRY_IGNORE_IPS`
 
 ## 5. local.env
 Copy `local.env.example` to `local.env`. Ask the user for each value:
 - `RESUME_READER_DB_URL`: Postgres URL for the `resume_reader` role (resume scripts, skill search)
 - `TRANSCRIBER_DB_URL`: Postgres URL for the `transcriber` role (`scripts/vector`)
 - `RESUME_GEMINI_KEY`: Google AI Studio API key (aistudio.google.com) for the default Gemini runner
-- Optional: `SENTRY_DSN`, `OTEL_EXPORTER_OTLP_ENDPOINT`, `OTEL_EXPORTER_OTLP_HEADERS`, `TELEMETRY_IGNORE_IPS`
 
 ## 6. MCP servers and connectors
 Install each and add to the LLM client (e.g. `.mcp.json` for Claude Code). Logins: `logins.md`.

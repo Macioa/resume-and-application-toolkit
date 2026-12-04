@@ -10,8 +10,6 @@ LLM instructions. Items from `install.md` that need a user login or account. For
 ## Accounts / API keys
 - Supabase: project owner account; DB role passwords for `resume_reader`, `transcriber`
 - Google AI Studio: `RESUME_GEMINI_KEY`
-- Sentry (optional): `SENTRY_DSN`
-- OTLP telemetry provider (optional): `OTEL_EXPORTER_OTLP_HEADERS`
 
 ## MCPs / connectors
 - Supabase connector/MCP: OAuth to the project

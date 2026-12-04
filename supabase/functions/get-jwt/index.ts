@@ -11,7 +11,6 @@
 //   JWT_PROXY_SECRET  requests need header x-proxy-secret = this (sent by the
 //                     homepage's /api/get-jwt Netlify proxy). Unset = not required.
 import { SignJWT } from "npm:jose@5.9.6";
-import { withTelemetry } from "../_shared/telemetry.ts";
 
 const TTL_SECONDS = 60 * 60;
 const ROLES = new Set(["chat", "resume_reader"]);
@@ -46,7 +45,8 @@ function safeEqual(a: string, b: string): boolean {
   return diff === 0;
 }
 
-Deno.serve(withTelemetry("get-jwt", async (req, note) => {
+Deno.serve(async (req) => {
+  const note: Record<string, unknown> = {};
   const origin = req.headers.get("origin");
   note.origin = origin;
   const headers = cors(origin);
@@ -94,4 +94,4 @@ Deno.serve(withTelemetry("get-jwt", async (req, note) => {
     .sign(new TextEncoder().encode(secret));
 
   return json({ token, expires_at: exp }, 200, headers);
-}));
+});

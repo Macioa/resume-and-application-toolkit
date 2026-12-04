@@ -5,7 +5,7 @@
 //   skillMode defaults to precise, groupMode to start_to_end (search_skills defaults).
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
-import { type Note, withTelemetry } from "../_shared/telemetry.ts";
+type Note = Record<string, unknown>;
 
 const session = new Supabase.ai.Session("gte-small");
 const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
@@ -91,11 +91,12 @@ async function handleEmbed({ table, id, all }: EmbedSkillBody, note: Note) {
   return json({ embedded: embeddedCount });
 }
 
-Deno.serve(withTelemetry("embed-skill", async (req, note) => {
+Deno.serve(async (req) => {
+  const note: Note = {};
   const origin = req.headers.get("origin");
   if (req.method === "OPTIONS") return withCors(new Response("ok"), origin);
   return withCors(await handle(req, note), origin);
-}));
+});
 
 async function handle(req: Request, note: Note) {
   try {
