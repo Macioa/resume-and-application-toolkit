@@ -29,6 +29,7 @@ ROUTES = ((30, 60, 16, 235, (150, 30, 195)),
           (86, 72, 114, 190, (130, 128, 168)))
 st = {
     "name": ParagraphStyle("name", fontName="Helvetica", fontSize=20, leading=24, alignment=TA_CENTER, textColor=DARK),
+    "headline": ParagraphStyle("headline", fontName="Helvetica-Bold", fontSize=10, leading=13, alignment=TA_CENTER, textColor=CORAL),
     "contact": ParagraphStyle("contact", fontName="Helvetica", fontSize=8.6, leading=12, alignment=TA_CENTER, textColor=DARK),
     "sec": ParagraphStyle("sec", fontName="Helvetica", fontSize=13, leading=16, textColor=TEAL, spaceBefore=9, spaceAfter=2),
     "body": ParagraphStyle("body", fontName="Helvetica", fontSize=8.8, leading=11.4, textColor=DARK, spaceBefore=2),
@@ -224,7 +225,8 @@ def main():
     top = PH - HEADER if image else PH - M - 46
     spine = Spine(MX - SPINE_W + SPINE_X)
     name = Paragraph(inline(doc["name"], LINK), st["name"])
-    contact = Paragraph("&nbsp;&nbsp;&nbsp;".join(inline(l, LINK).replace(" - ", "&nbsp;&nbsp;&nbsp;") for l in doc["contact"]), st["contact"])
+    title = [Paragraph(inline(doc["title"], LINK), st["headline"])] if doc["title"] else []
+    contact = Paragraph("<br/>".join(inline(l, LINK).replace(" - ", "&nbsp;&nbsp;&nbsp;") for l in doc["contact"]), st["contact"])
 
     main_flow, side = [], []
     for s in doc["sections"]:
@@ -247,7 +249,7 @@ def main():
         if image:
             draw_circuit(c, PH)
             draw_photo(c, image, doc["photo"]["link"], PH)
-        for p in (name, contact):
+        for p in [name, *title, contact]:
             h = p.wrap(W, PH)[1]; p.drawOn(c, M, y - h); y -= h + 1
         draw_side(c, top)
 

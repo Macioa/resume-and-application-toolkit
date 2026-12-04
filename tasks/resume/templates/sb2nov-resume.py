@@ -15,6 +15,7 @@ RAIL = RailStyle(OVERLAP_COLORS, width=1.5, lane_gap=3, text_gap=6)
 M = 36
 st = {
     "name": ParagraphStyle("name", fontName="Times-Bold", fontSize=20, leading=24),
+    "headline": ParagraphStyle("headline", fontName="Times-Italic", fontSize=11, leading=14),
     "contact": ParagraphStyle("contact", fontName="Times-Roman", fontSize=9.5, leading=12, alignment=TA_RIGHT),
     "sec": ParagraphStyle("sec", fontName="Times-Roman", fontSize=12.5, leading=15, spaceBefore=8),
     "body": ParagraphStyle("body", fontName="Times-Roman", fontSize=9.8, leading=12, spaceBefore=2),
@@ -54,7 +55,7 @@ def main():
         return [Spacer(1, 2), grid(cells, 3, W)]
 
     story = []
-    head = Table([[Paragraph(inline(doc["name"], LINK), st["name"]),
+    head = Table([[[Paragraph(inline(doc["name"], LINK), st["name"])] + ([Paragraph(inline(doc["title"], LINK), st["headline"])] if doc["title"] else []),
                    Paragraph("<br/>".join(inline(l, LINK) for l in doc["contact"]), st["contact"])]], colWidths=[W * 0.4, W * 0.6])
     head.setStyle(TableStyle(pad))
     story.append(head)

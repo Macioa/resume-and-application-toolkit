@@ -17,6 +17,7 @@ M, GAP = 34, 18
 LEFT = ("Summary", "Work Experience", "Projects")
 st = {
     "name": ParagraphStyle("name", fontName="Times-Bold", fontSize=26, leading=30, textColor=DARK),
+    "headline": ParagraphStyle("headline", fontName="Helvetica-Bold", fontSize=11, leading=15, textColor=LINK),
     "contact": ParagraphStyle("contact", fontName="Helvetica", fontSize=8, leading=11, textColor=GRAY),
     "sec": ParagraphStyle("sec", fontName="Times-Bold", fontSize=15, leading=18, textColor=DARK, spaceBefore=8),
     "body": ParagraphStyle("body", fontName="Helvetica", fontSize=8.3, leading=10.8, textColor=GRAY, spaceBefore=2),
@@ -69,7 +70,7 @@ def main():
     W = PW - 2 * M
     LW = W * 0.62 - GAP / 2
     RW = W - LW - GAP
-    header = [Paragraph(inline(doc["name"].upper(), LINK), st["name"])] + \
+    header = [Paragraph(inline(doc["name"].upper(), LINK), st["name"])] + ([Paragraph(inline(doc["title"], LINK), st["headline"])] if doc["title"] else []) + \
              [Paragraph(inline(l, LINK), st["contact"]) for l in doc["contact"]]
     HH = sum(p.wrap(W, PH)[1] for p in header) + 14
 

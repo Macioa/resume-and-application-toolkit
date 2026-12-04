@@ -17,7 +17,7 @@ RED, DARK, GRAY, LIGHT = aw.RED, aw.DARK, aw.GRAY, aw.LIGHT
 PW, PH = A4
 M = 46
 st = {
-    "first": aw.st["first"], "contact": aw.st["contact"], "disc": aw.st["disc"],
+    "first": aw.st["first"], "headline": aw.st["headline"], "contact": aw.st["contact"], "disc": aw.st["disc"],
     "org": aw.st["org"], "where": aw.st["where"],
     "date": ParagraphStyle("date", parent=aw.st["dates"], fontSize=9),
     "body": ParagraphStyle("body", fontName="Helvetica", fontSize=9.8, leading=14, textColor=GRAY, spaceAfter=8),
@@ -75,6 +75,7 @@ def main():
     first, _, last = L["name"].rpartition(" ")
     story = [Spacer(1, 18), Paragraph(f'{inline(first, RED)} <font name="Helvetica-Bold" color="{DARK}">{inline(last, RED)}</font>', st["first"]),
              Spacer(1, 4)]
+    story += [Paragraph(inline(L["title"], RED), st["headline"])] if L["title"] else []
     story += [Paragraph(inline(l, RED).replace(" - ", "  |  "), st["contact"]) for l in L["contact"]]
     story += [Spacer(1, 22), aw.SectionHead("Cover Letter", W), Spacer(1, 4)]
     org, *rest = L["to"]

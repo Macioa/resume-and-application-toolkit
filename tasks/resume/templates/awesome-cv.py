@@ -17,6 +17,7 @@ RAIL = RailStyle(OVERLAP_COLORS, width=2.5, lane_gap=3, text_gap=7)
 M = 40
 st = {
     "first": ParagraphStyle("first", fontName="Helvetica", fontSize=30, leading=34, alignment=TA_CENTER, textColor=GRAY),
+    "headline": ParagraphStyle("headline", fontName="Helvetica", fontSize=10.5, leading=14, alignment=TA_CENTER, textColor=LINK),
     "contact": ParagraphStyle("contact", fontName="Helvetica", fontSize=8.5, leading=12, alignment=TA_CENTER, textColor=DARK),
     "sec": ParagraphStyle("sec", fontName="Helvetica-Bold", fontSize=15, leading=18, textColor=DARK),
     "body": ParagraphStyle("body", fontName="Helvetica", fontSize=8.8, leading=11.2, textColor=GRAY, spaceBefore=2),
@@ -79,6 +80,7 @@ def main():
     first, _, last = doc["name"].rpartition(" ")
     story = [Paragraph(f'{inline(first, LINK)} <font name="Helvetica-Bold" color="{DARK}">{inline(last, LINK)}</font>', st["first"]),
              Spacer(1, 4)]
+    story += [Paragraph(inline(doc["title"], LINK), st["headline"])] if doc["title"] else []
     story += [Paragraph(inline(l, LINK).replace(" - ", "  |  "), st["contact"]) for l in doc["contact"]]
     for s in doc["sections"]:
         story.append(Spacer(1, 8))

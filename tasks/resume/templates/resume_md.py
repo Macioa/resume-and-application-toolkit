@@ -27,12 +27,12 @@ def inline(s, link_color):
 
 
 def parse(path):
-    """-> {name, photo: {url, link} | None, contact: [lines], sections: [{title, blocks}], disclaimer: [lines]}.
+    """-> {name, title, photo: {url, link} | None, contact: [lines], sections: [{title, blocks}], disclaimer: [lines]}.
     Blocks: h3 {text, dates, where} | p {lines} | ul {items} | table {rows} ."""
     lines = open(path, encoding="utf-8").read().splitlines()
     if lines and lines[0].startswith("Tokens:"):
         lines = lines[1:]
-    doc = {"name": "", "photo": None, "contact": [], "sections": [], "disclaimer": []}
+    doc = {"name": "", "title": "", "photo": None, "contact": [], "sections": [], "disclaimer": []}
     buf, meta_ok = [], False
 
     def target():
@@ -62,6 +62,8 @@ def parse(path):
             flush(); doc["photo"] = {"url": photo[1], "link": photo[2]}; continue
         if s.startswith("# "):
             flush(); doc["name"] = s[2:]; continue
+        if not doc["sections"] and doc["name"] and not doc["title"] and len(s) > 2 and s[0] == s[-1] == "*" and s[1] != "*":
+            flush(); doc["title"] = s[1:-1]; continue
         if s.startswith("## "):
             flush(); doc["sections"].append({"title": s[3:], "blocks": []}); meta_ok = False; continue
         if s.startswith("### "):
