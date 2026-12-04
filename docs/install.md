@@ -1,6 +1,6 @@
 # Install
 
-LLM instructions. Run from the repo root. For each step: check if already installed or set; if not, install or ask the user for the value. Never print secrets. Never commit `local.env`. Report a checklist at the end: done / skipped / needs user.
+LLM instructions. Run from the repo root. For each step: check if already installed or set; if not, install or ask the user for the value. Never print secrets. Never commit `local.env`. Report a checklist at the end: done / skipped / needs user. After installing, complete `logins.md` for everything that needs an account or login.
 
 ## 1. CLI tools
 - `git`, `gh` (run `gh auth login` if not logged in), `curl`
@@ -39,7 +39,7 @@ Copy `local.env.example` to `local.env`. Ask the user for each value:
 - Optional: `SENTRY_DSN`, `OTEL_EXPORTER_OTLP_ENDPOINT`, `OTEL_EXPORTER_OTLP_HEADERS`, `TELEMETRY_IGNORE_IPS`
 
 ## 6. MCP servers and connectors
-Add to the LLM client (e.g. `.mcp.json` for Claude Code). Ask the user to complete each login.
+Install each and add to the LLM client (e.g. `.mcp.json` for Claude Code). Logins: `logins.md`.
 - Supabase connector/MCP: project access (all DB reads and writes)
 - `testonly-donotuse-supabase-resume`: read-only resume MCP used by the `jd-step` agent
 - Composio MCP (composio.dev, API key): Gmail, Google Calendar
